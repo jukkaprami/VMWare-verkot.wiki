@@ -42,4 +42,4 @@ Alkuperäiset C-luokat `192.168.2.0/24` ja `192.168.3.0/24` voidaan yhdistää v
 
 Toinen tyypillinen tilanne on minikokoisen verkon luominen kodin ja operaattoriverkon välille. Siinä on 4 osoitetta: verkon osoite, verkon levitysosoite sekä osoite ADSL-reitittimelle ja sen vastinparille operaattorin päätekeskuksessa. CIDR-maski `/30` ja desimaalimaski `255.255.255.252`. Todellisuudessa sekä osoite että maski ovat 32-bittisiä binäärilukuja. Maskissa oleva 1-bittinen kertoo, että vastaava bitti osoittesta kuuluu osoitteen verkko-osaan, 0-bitti taas kertoo sen kuuluvan koneosaan.
 
-Esim. `/30` tai `255.255.25.255` maski on todellisuudessa `11111111111111111111111111111100`. Maskissa ei voi olla koskaa nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
+Esim. `/30` tai `255.255.255.252` maski on todellisuudessa `11111111111111111111111111111100`. Maskissa ei voi olla koskaa nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
