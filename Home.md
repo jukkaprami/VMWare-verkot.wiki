@@ -9,3 +9,6 @@ luodaan NAT-verkkoon (Network Address Translation). Siinä virtuaalikoneelle ann
 ![](https://github.com/jukkaprami/VMWARE-verkot/blob/main/VMWare%20verkko.png)
 
 
+### DHCP-palvelin
+DHCP (Dynamic Host Configuration Protocol) on palvelu ja protokolla määritys siitä, miten tietokone saa automaattisesti toimivat IP-asetukset.
+VMWaren DHCP jakaa virtuaalikoneille osoitteita väliltä 192.168.196.128 - 192.168.196.250. Verkkopeitteenä (subnet mask) on oletuksena `255.255.255.0`. Sen avulla koneet saavat tiedon siitä, mikä osa IP-osoitteesta kuuluu verkkko-osaan ja mikä koneosaan. `255`, joka on binäärimuodossa `11111111`, kertoo, että vastaavat osoitteen 8 bittiä (octect) kuuluvat verkko-osaan. `0`, joka on binäärimuodossa `00000000` puolestaan kertoo, että oktetti kuuluu koneosaan. Esimerkin tapauksessa koneen `192.168.196.128` IP-osoitteesta `192.168.196` kuuluu verkko-osaan eli verkon osoite on `192.168.196.0`. Koneosa on osoitteesta viimeinen oktetti `128`.  Tietoliikenteessä puhutaan okteteista, kun kyseessä on 8 bitin kokonaisuus. Tämä siksi, että eri aikoina tavun (byte) pituus on viidestä kahdeksaan bittiin.  
