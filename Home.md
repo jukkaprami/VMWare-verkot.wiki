@@ -12,4 +12,14 @@ luodaan NAT-verkkoon (Network Address Translation). Siinä virtuaalikoneelle ann
 ### DHCP-palvelin
 DHCP (Dynamic Host Configuration Protocol) on palvelu ja protokolla määritys siitä, miten tietokone saa automaattisesti toimivat IP-asetukset.
 VMWaren DHCP jakaa virtuaalikoneille osoitteita väliltä 192.168.196.128 - 192.168.196.250. Verkkopeitteenä (subnet mask) on oletuksena `255.255.255.0`. Sen avulla koneet saavat tiedon siitä, mikä osa IP-osoitteesta kuuluu verkkko-osaan ja mikä koneosaan. `255`, joka on binäärimuodossa `11111111`, kertoo, että vastaavat osoitteen 8 bittiä (octect) kuuluvat verkko-osaan. `0`, joka on binäärimuodossa `00000000` puolestaan kertoo, että oktetti kuuluu koneosaan. Esimerkin tapauksessa koneen `192.168.196.128` IP-osoitteesta `192.168.196` kuuluu verkko-osaan eli verkon osoite on `192.168.196.0`. Koneosa on osoitteesta viimeinen oktetti `128`.  Tietoliikenteessä puhutaan okteteista, kun kyseessä on 8 bitin kokonaisuus. Tämä siksi, että eri aikoina tavun (byte) pituus on viidestä kahdeksaan bittiin.  Koneelle ei voi koskaan antaa osoitetta, jonka koneosa on `0` tai `255`. IP-osoitetta, jossa kaiki koneosan bitit olisivat `1`-bittejä ei voi myöskään antaa koneelle. NAT-verkossa osoite `192.168.196.255` on varattu pakettien lähettämiseen verkon kaikille koneille. Osoitetta kutsutaan suunnatuksi levitysosoitteeksi (directed broadcast address). IP-osoite `255.255.255.255` on puolestaan yleislevitysosoite (broadcast address) jolla paketin voi lähettää verkkojen kaikille koneille. Jokaisen reitittimen ja palomuurin tehtävä on suodattaa nämä yleislevitysosoiteella varustetut paketit.
+
+Nykyisin ei ole tarvetta jakaa verkko- ja koneosaa pisteen kohdalta (8 bitin välein), vaan jakaminen voidaan tehdä vapaasti välillä 2 - 30 bittiä. Tällöin puhutaan ns. CIDR-merkinnästä (Class Inter Domain Routing) tai luokattomista IP-osoitteista. Maski määritellään verkko-osaan kuuluvien bittien määrän perustella, esim. virtuaalikoneemme tapauksessa se olisi `192.168.196.128/24`. 
+
+Esimerkkejä verkkopeitteistä
+
+| IP-osoite | Perinteinen maski | CIDR-maski | Verkko-osa (net) | Kone-osa (host) | Max konemäärä / verkko |
+| ----| ----| ----| ----| ---- | ---- |
+192.168.196.128 | 255.255.255.0 | 24 | 192.168.196 | 128 | 254 |
+172.16.184.255 | 255.255.0.0 | 16 | 172.16 |  184.250 | 65534 |
+10.54.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 | 16 000 000 |
  
