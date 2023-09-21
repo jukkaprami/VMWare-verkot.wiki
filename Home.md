@@ -91,3 +91,8 @@ Edellisessä kuvassa on tyypillisen kodin tai pienyrityksen verkko. Tietokoneiss
 Lisää NAT:in toiminnasta löytyy täältä
 [https://github.com/Raision-seudun-koulutuskuntayhtyma/TADokumentaatio/wiki](https://github.com/Raision-seudun-koulutuskuntayhtyma/TADokumentaatio/wiki)
 
+
+# Verkkoasetusten muuuttaminen VMWaressa
+VMWare Workstation -ohjelman Edit-valikosta löytyvällä **Network Editor**-työkalulla kannattaa muuttaa kotikoneen verkot samoiksi kuin koulussa.
+Silloin kopioidut virtuaalikoneet toimivat suoraan ilman asetusmuutoksia. Koulun verkko on 192.168.196.0 alkuinen.
+Asetusten muuttaminen vaatii pääkäyttöoikeudent paikalliseen koneeseen.
