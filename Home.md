@@ -57,6 +57,17 @@ Toinen tyypillinen tilanne on minikokoisen verkon luominen kodin ja operaattoriv
 
 Esim. `/30` tai `255.255.255.252` maski on todellisuudessa `11111111111111111111111111111100`. Maskissa ei voi olla koskaa nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
 
+### Yksityiset ja julkiset osoitteet
+
+Yksityisiä(private, intranet) osoitteita ei omista kukaan, vaan kaikki halukkaat voivat käyttää niitä omien sisäisten verkkojensa laitteissa. Tästä
+syystä niillä ei voi suoraan käydä internet-liikennettä, vaan ne on vaihdettava NAT-palvelussa julkisiksi IP-osoitteiksi (public, internet). Julkiset IP-osoitteet on ostettava ja rekisteröitävä niitä käyttävälle organisaatiolle. Myös yksityishenkilö voi ostaa itselleen osoitteen. Käytännössä yksityishenkilö käyttää oman operaattorinsa julkista IP-osoitetta. Se voi olla muuttumaton (kiinteä,static) tai muuttuva (dynaaminen, dynamic), jolloin se saadaan operaattorin DHCP-palvelimelta.
+
+Yksityiset osoitteet:
+* A-luokka 10.0.0.0/8 (1kpl à 16 miljoonaa konetta
+* B-luokat 172.16.0.0/16 - 172.31.0.0/16 (16kpl à 65500 konetta)
+* C-luokkt 192.168.0.0/24 - 192.168.255.0/24 (256 à 250 konetta)
+
+
 ### DNS-palvelin
 
 Domain Name Services on koko internetin kattava hajautettu tietokonta, josta löytyvät verkkojen ja koneiden nimet ja niitä vastaavat IP-osoitteet.
@@ -69,3 +80,6 @@ Internetissä käytetään ns. hierakkisia nimiä, jotka nimeävät yleensä kon
 Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko.
 Nimi voidaan muodostaa myös pidemmäksi, esim. `www.europe.bigcompany.com`, jossa organisaatioyksikkö (OU) europe tai lyhyemmäksi, esim.
 `www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi. 
+
+### NAT-palvelin
+NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoitteet julkisiksi IP-osoitteiksi silloin, kun lähiverkosta liikennöidään internettiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennöitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailman internettiin liitetyille koneille. IPv6, jossa osoitteessa on 128 bittiä, ei käytä NAT-palvelua.  
