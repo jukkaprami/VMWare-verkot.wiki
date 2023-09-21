@@ -68,4 +68,4 @@ DNS-palvelimen ei tarvitse olla fyysisesti samassa verkossa, vaan sen voi ostaa 
 Internetissä käytetään ns. hierakkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin.
 Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko.
 Nimi voidaan muodostaa myös pidemmäksi, esim. `www.europe.bigcompany.com`, jossa organisaatioyksikkö (OU) europe tai lyhyemmäksi, esim.
-`www.fi`, jossa on vai organisaatio (www) ja verkon tyyppi. 
+`www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi. 
