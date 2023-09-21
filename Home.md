@@ -56,3 +56,16 @@ Alkuperäiset C-luokat `192.168.2.0/24` ja `192.168.3.0/24` voidaan yhdistää v
 Toinen tyypillinen tilanne on minikokoisen verkon luominen kodin ja operaattoriverkon välille. Siinä on 4 osoitetta: verkon osoite, verkon levitysosoite sekä osoite ADSL-reitittimelle ja sen vastinparille operaattorin päätekeskuksessa. CIDR-maski `/30` ja desimaalimaski `255.255.255.252`. Todellisuudessa sekä osoite että maski ovat 32-bittisiä binäärilukuja. Maskissa oleva 1-bittinen kertoo, että vastaava bitti osoittesta kuuluu osoitteen verkko-osaan, 0-bitti taas kertoo sen kuuluvan koneosaan.
 
 Esim. `/30` tai `255.255.255.252` maski on todellisuudessa `11111111111111111111111111111100`. Maskissa ei voi olla koskaa nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
+
+### DNS-palvelin
+
+Domain Name Services on koko internetin kattava hajautettu tietokonta, josta löytyvät verkkojen ja koneiden nimet ja niitä vastaavat IP-osoitteet.
+Jokaisella internettiin näkyvällä verkollaa pitää olla DNS-palvelin, joka tuntee tämän verkon koneiden nimet ja IP-osoitteet.
+DNS-palvelimen ei tarvitse olla fyysisesti samassa verkossa, vaan sen voi ostaa palveluna omalta operaattorilta. Yleensä organisaatiot asentavat DNS-palvelimen myös sisäisiin verkkoiinsa, joiden ei haluta näkyvän internettiin. Tähän tarkoitukseen luodaan verkkotyyppi, joka ei sisälly internetin hierarkiaan, esim. `.intra` tai `.local`. 
+
+#### Domain-nimet
+
+Internetissä käytetään ns. hierakkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin.
+Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko.
+Nimi voidaan muodostaa myös pidemmäksi, esim. `www.europe.bigcompany.com`, jossa organisaatioyksikkö (OU) europe tai lyhyemmäksi, esim.
+`www.fi`, jossa on vai organisaatio (www) ja verkon tyyppi. 
