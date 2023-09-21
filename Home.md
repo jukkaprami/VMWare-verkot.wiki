@@ -79,7 +79,7 @@ DNS-palvelimen ei tarvitse olla fyysisesti samassa verkossa, vaan sen voi ostaa 
 Internetissä käytetään ns. hierakkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin.
 Esim. `www.raseko.fi` DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (Suomalainen) verkko.
 Nimi voidaan muodostaa myös pidemmäksi, esim. `www.europe.bigcompany.com`, jossa organisaatioyksikkö (OU) europe tai lyhyemmäksi, esim.
-`www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi. 
+`www.fi`, jossa on vain organisaatio (www) ja verkon tyyppi. Koneet rekisteröidään omaan DNS-palvelimeen osoitetietueina (A-record IPv4:ssä AAA-record IPv6:ssa). A-tietue näyttää seuraavalta `postgres1 IN A 192.168.196.10` tietue sijaitsee tietokannassa vyöhykkessä (zone) `tivi20oa.intra`. Tällä rakenteella voidaan selvittää koneen `postgres.tivi20oa.intra` IP-osoite. 
 
 ### NAT-palvelin
 NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoitteet julkisiksi IP-osoitteiksi silloin, kun lähiverkosta liikennöidään internettiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennöitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailman internettiin liitetyille koneille. IPv6, jossa osoitteessa on 128 bittiä, ei käytä NAT-palvelua.  
