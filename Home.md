@@ -96,3 +96,9 @@ Lisää NAT:in toiminnasta löytyy täältä
 VMWare Workstation -ohjelman Edit-valikosta löytyvällä **Network Editor**-työkalulla kannattaa muuttaa kotikoneen verkot samoiksi kuin koulussa.
 Silloin kopioidut virtuaalikoneet toimivat suoraan ilman asetusmuutoksia. Koulun verkko on 192.168.196.0 alkuinen.
 Asetusten muuttaminen vaatii pääkäyttöoikeudent paikalliseen koneeseen.
+
+Ikkunasta näkyvät verkot:
+
+*VMNet0 Bridged: virtuaalikone liittyy suoraan oikeaan lähiverkkoon. Jos siinä on DHCP-palvelin virtuaalikone saa siitä asetukset.
+*VMNet1 HostOnly: Virtuaalikoneet voivat liikennöidä keskenään sekä todellisen tietokoneen kanssa, ei internet-yhteyttä.
+*VMNet8 NAT: Kuten edellinen, mutta internet-yhteys NAT-palvelimen kautta, mahdollista myös määritellä staattisia asetuksia (port forwarding).
