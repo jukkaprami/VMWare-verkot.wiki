@@ -15,6 +15,19 @@ VMWaren DHCP jakaa virtuaalikoneille osoitteita väliltä 192.168.196.128 - 192.
 
 Nykyisin ei ole tarvetta jakaa verkko- ja koneosaa pisteen kohdalta (8 bitin välein), vaan jakaminen voidaan tehdä vapaasti välillä 2 - 30 bittiä. Tällöin puhutaan ns. CIDR-merkinnästä (Class Inter Domain Routing) tai luokattomista IP-osoitteista. Maski määritellään verkko-osaan kuuluvien bittien määrän perustella, esim. virtuaalikoneemme tapauksessa se olisi `192.168.196.128/24`. 
 
+DHCP-palvelin antaa koneille, jolla ei ole kiinteästi määriteltyjä IP-asetuksia, tarvittavat tiedot verkko- ja internetliikennettä varten.
+Perustiedot ovat:
+
+* IP-osoite
+* siihen liittyvä verkkopeite
+* lähimmän reitittimen (default gateway,oletusyhdyskäytävä), jonka kautta pääsee omasta lähiverkosta ulos, IP-osoite
+* nimipalvelimen (DNS), josta saadaan tieto kohdekoneen nimeä vastaavasta IP-osoitteesta, IP-osoite
+* muita tietoja, kuten toimialueen (domain) nimen ja asetusten maksimikäyttöajan
+
+DHCP-palvelin antaa asetukset aina määräajaksi käyttöön. Kun puolet määräajasta on kulunut,DHCP-asiakas pyytää jatkoaikaa. Jos palvelimen aseutuksia ei ole muutettu, se myöntää lisää käyttöaikaa. Jos muutoksia on tehty, asiakas joutuu pyytämään itselleen uuudet asetukset.
+
+### IP-osoitteet ja verkkopeitteet
+
 Esimerkkejä verkkopeitteistä
 
 | IP-osoite | Perinteinen maski | CIDR-maski | Verkko-osa (net) | Kone-osa (host) | Max konemäärä / verkko |
